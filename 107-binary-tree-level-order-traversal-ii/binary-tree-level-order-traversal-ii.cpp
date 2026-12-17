@@ -10,20 +10,19 @@
  * };
  */
 class Solution {
-    vector<vector<int>> ans;
-
-    void dfs(TreeNode* node, int level) {
-        if (!node) return;
-        if (level == ans.size()) ans.push_back({});
+private:
+    void dfs(TreeNode* node,int level) {
+        if (!node) {return;}
+        if (level == ans.size()) {ans.push_back({});}
         ans[level].push_back(node->val);
-        dfs(node->left, level + 1);
-        dfs(node->right, level + 1);
+        dfs(node->left,level+1);
+        dfs(node->right,level+1);
     }
-
 public:
+    vector<vector<int>> ans;
     vector<vector<int>> levelOrderBottom(TreeNode* root) {
-        dfs(root, 0);
-        reverse(ans.begin(), ans.end());
+        dfs(root,0);
+        reverse(ans.begin(),ans.end());
         return ans;
     }
 };
