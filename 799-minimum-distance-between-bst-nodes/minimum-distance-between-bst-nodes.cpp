@@ -10,19 +10,19 @@
  * };
  */
 class Solution {
+private:
+    void dfs(TreeNode* node) {
+        if (!node) {return;}
+        dfs(node->left);
+        if (point) {best = min(best,abs(node->val - point->val));}
+        point = node;
+        dfs(node->right);
+    }
 public:
     TreeNode* point = nullptr;
     int best = INT_MAX;
     int minDiffInBST(TreeNode* root) {
         dfs(root);
         return best;
-    }
-private:
-    void dfs(TreeNode* node) {
-        if (!node) {return;}
-        dfs(node->left);
-        if (point) {best = min(best,abs(node->val-point->val));}
-        point = node;
-        dfs(node->right);
     }
 };
