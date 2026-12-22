@@ -11,12 +11,12 @@ class Solution {
         if (n - i < k) return;
         if ((ll)nums[i] * k > target) return;
         if ((ll)nums[n - 1] * k < target) return;
-        cur.push_back(nums[i]);
-        backTrack(nums, i + 1, k - 1, target - nums[i]);
-        cur.pop_back();
         int j = i + 1;
         while (j < n && nums[j] == nums[i]) j++;
         backTrack(nums, j, k, target);
+        cur.push_back(nums[i]);
+        backTrack(nums, i + 1, k - 1, target - nums[i]);
+        cur.pop_back();
     }
 public:
     vector<vector<int>> fourSum(vector<int>& nums, int target) {
