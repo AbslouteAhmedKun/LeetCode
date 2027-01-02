@@ -11,8 +11,11 @@ private:
         if (it != seen.end() && *it == n) return false;
         seen.insert(it, n);
         int sum = 0;
-        for (; n > 0; n /= 10)
-            sum += (n % 10) * (n % 10);
+        while (n > 0) {
+            int digit = n % 10;
+            sum += digit * digit;
+            n /= 10;
+        }
         return solve(sum, seen);
     }
-};;
+};
